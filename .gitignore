@@ -1,6 +1,7 @@
 # Ignore compiled code
 dist
 depends
+module_code/
 
 # ------------- Defaults ------------- #
 

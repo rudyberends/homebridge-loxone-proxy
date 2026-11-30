@@ -63,17 +63,6 @@
               { "title": "Disabled", "enum": ["Disabled"] }
             ]
           },
-          "MotionTriggersDoorbell": {
-            "type": "boolean",
-            "title": "Use Motion to trigger Doorbell event",
-            "default": false
-          },
-          "JpegHeaderSize": {
-            "type": "integer",
-            "title": "JPEG Header Size Offset (bytes)",
-            "description": "Adjust motion detection baseline when cameras prepend variable JPEG metadata.",
-            "default": 623
-          },
           "VentilationManualSeconds": {
             "type": "integer",
             "title": "Ventilation manual-override duration (seconds)",
@@ -82,9 +71,20 @@
           },
           "EnableTwoWayAudio": {
             "type": "boolean",
-            "title": "Enable Two-Way Audio (experimental)",
-            "description": "Enables HomeKit return audio. Loxone Intercom V2 uses automatic WebRTC talkback (no FFmpeg output args needed).",
+            "title": "Enable Audio and Two-Way Audio",
+            "description": "Loxone Intercom (Gen 2): the door's microphone in the live view and HomeKit's talk button to its speaker, over WebRTC (no FFmpeg output args needed). While somebody watches, the intercom is in a call. Other cameras: return audio through the FFmpeg output args below.",
             "default": false
+          },
+          "RecordingAudio": {
+            "type": "boolean",
+            "title": "Record the Door's Sound (HKSV)",
+            "description": "Loxone Intercom (Gen 2) with audio enabled: HomeKit Secure Video recordings carry the door's sound. Every recording then opens a call to the intercom for as long as it runs. Off: recordings have a silent audio track.",
+            "default": false
+          },
+          "FfmpegPath": {
+            "type": "string",
+            "title": "FFmpeg Path",
+            "description": "Optional: the ffmpeg to use for the intercom's video (needs libx264; libfdk_aac for live audio). Empty: the one that comes with Homebridge (ffmpeg-for-homebridge)."
           },
           "TwoWayAudioOutputArgs": {
             "type": "string",
@@ -233,10 +233,10 @@
       "description": "HomeKit Secure Video, camera motion detection and two-way audio. HKSV recording requires iCloud+ and a compatible HomeKit Hub.",
       "items": [
         "enableHKSV",
-        "Advanced.MotionTriggersDoorbell",
-        "Advanced.JpegHeaderSize",
         "Advanced.EnableTwoWayAudio",
-        "Advanced.TwoWayAudioOutputArgs"
+        "Advanced.RecordingAudio",
+        "Advanced.TwoWayAudioOutputArgs",
+        "Advanced.FfmpegPath"
       ]
     },
     {

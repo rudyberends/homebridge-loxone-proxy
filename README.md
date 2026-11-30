@@ -135,7 +135,13 @@ Loxone `Intercom` and `IntercomV2` controls are exposed as a Doorbell + Camera (
 
 **Intercom V2 credentials.** The plugin opens the IntercomV2 video stream with the Miniserver `username`/`password` from the plugin config. That account needs enough rights in Loxone Config to access the intercom; otherwise the stream and snapshots fail with `401 Unauthorized`.
 
-**Two-way audio (experimental).** Enable *Two-Way Audio* under Advanced. Loxone Intercom V2 uses automatic WebRTC talkback, so no extra configuration is needed. For non-Loxone cameras you can supply FFmpeg return-audio output args (`TwoWayAudioOutputArgs`) using the `{camera_host}`, `{stream_url}`, `{audio_host}`, `{audio_user}` and `{audio_pass}` placeholders.
+**Sound and two-way audio.** Enable *Audio and Two-Way Audio* on the HKSV tab (`Advanced.EnableTwoWayAudio`). A Loxone Intercom (Gen 2) then gives its microphone in the live view and takes HomeKit's talk button on its speaker, over WebRTC, with no further configuration. The intercom has no listen-only mode: while somebody watches, it is in a call, as when the talk button is tapped in the Loxone app. For non-Loxone cameras you can supply FFmpeg return-audio output args (`TwoWayAudioOutputArgs`) using the `{camera_host}`, `{stream_url}`, `{audio_host}`, `{audio_user}` and `{audio_pass}` placeholders.
+
+**Motion.** Where the intercom has no motion sensor of its own in the Loxone app, motion is told by comparing the camera's pictures, over the whole picture. It only starts a recording: the activity zones and person detection you set in the Home app then decide what HomeKit keeps and tells you about.
+
+**Sound in recordings.** With *Record the Door's Sound* (`Advanced.RecordingAudio`) HKSV recordings of a Loxone Intercom (Gen 2) carry the door's sound; every recording then opens a call to the intercom for as long as it runs. Off (the default), recordings have a silent audio track.
+
+**FFmpeg.** The video is encoded with the ffmpeg that comes with Homebridge (`ffmpeg-for-homebridge`); `Advanced.FfmpegPath` names another one (it needs `libx264`, and `libfdk_aac` for live sound). Nothing is encoded while nobody watches and nothing is recorded: the prebuffer is kept as the camera's own JPEGs.
 
 # Limitations
 Apple does not allow more than 150 accessories per bridge. This plugin will not map more than 150 items on a single bridge, but if you have other plugins active you might still hit the limit. Ways to stay under it: split rooms onto their [own bridges](#per-room-bridges), run this plugin as a child bridge, or use a dedicated Loxone user and only expose the items you actually want in HomeKit.

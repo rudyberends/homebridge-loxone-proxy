@@ -126,11 +126,11 @@
         "title": "Switch aliases",
         "properties": {
           "Outlet": {
-            "title": "Outlet (Will map all SwitchItems starting with this alias to a HomeKit Outlet)",
+            "title": "Outlet (every Switch with this word in its name becomes a HomeKit Outlet)",
             "type": "string"
           },
           "Lock": {
-            "title": "Lock (Will map all SwitchItems starting with this alias to a HomeKit DoorLock)",
+            "title": "Lock (every Switch with this word in its name becomes a HomeKit Lock)",
             "type": "string"
           },
           "ReverseLockSwitch": {
@@ -144,15 +144,15 @@
         "title": "InfoOnlyDigital aliases",
         "properties": {
           "Motion": {
-            "title": "Motion (Will map all items starting with this alias to a HomeKit MotionSensor)",
+            "title": "Motion (every item with this text in its name becomes a HomeKit MotionSensor; % is a wildcard)",
             "type": "string"
           },
           "Smoke": {
-            "title": "Smoke (Will map all items starting with this alias to a HomeKit SmokeSensor)",
+            "title": "Smoke (every item with this text in its name becomes a HomeKit SmokeSensor; % is a wildcard)",
             "type": "string"
           },
           "Leak": {
-            "title": "Leak (Will map all items starting with this alias to a HomeKit LeakSensor)",
+            "title": "Leak (every item with this text in its name becomes a HomeKit LeakSensor; % is a wildcard)",
             "type": "string"
           }
         }
@@ -162,15 +162,15 @@
         "title": "InfoOnlyAnalog aliases",
         "properties": {
           "Brightness": {
-            "title": "Brightness (Will map all items starting with this alias to a HomeKit LightSensor)",
+            "title": "Brightness (every item with this text in its name becomes a HomeKit LightSensor; % is a wildcard)",
             "type": "string"
           },
           "Humidity": {
-            "title": "Humidity (Will map all items starting with this alias to a HomeKit HumiditySensor)",
+            "title": "Humidity (every item with this text in its name becomes a HomeKit HumiditySensor; % is a wildcard)",
             "type": "string"
           },
           "Temperature": {
-            "title": "Temperature (Will map all items starting with this alias to a HomeKit TemperatureSensor)",
+            "title": "Temperature (every item with this text in its name becomes a HomeKit TemperatureSensor; % is a wildcard)",
             "type": "string"
           }
         }
@@ -196,7 +196,7 @@
       "type": "fieldset",
       "expandable": true,
       "title": "SwitchItem Mappings",
-      "description": "Optional. Switches are already classified from their Loxone category/icon (e.g. lights → Lightbulb). Use an alias only to override that — typically to expose a generic switch as an Outlet or Lock. Matches on the item name.",
+      "description": "Optional. Switches are already classified from their Loxone category/icon (e.g. lights → Lightbulb). Use an alias only to override that — typically to expose a generic switch as an Outlet or Lock. Matches a whole word anywhere in the Switch's name in Loxone Config, without the room, in any case.",
       "items": [
         "switchAlias.Outlet",
         "switchAlias.Lock",

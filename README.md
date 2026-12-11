@@ -122,7 +122,9 @@ Some items cannot be classified automatically and need a naming convention. For 
 
 <img width="408" alt="mapping2" src="https://github.com/rudyberends/homebridge-loxone-proxy/assets/75836217/4fd61eaf-4080-41aa-bdc0-363b5ca0fcb1">
 
-and set the alias `MH0` on the **Mappings** tab; every InfoOnlyAnalog item whose name starts with `MH0` is then exposed as a LightSensor.
+and set the alias `MH0` on the **Mappings** tab; every InfoOnlyAnalog item with `MH0` in its name is then exposed as a LightSensor. In these sensor aliases `%` is a wildcard: `MH0%EG` matches `MH01 EG`.
+
+The Outlet and Lock aliases for switches match a whole word instead: the alias `Wohnungstür` matches a switch named `Freigabe Wohnungstür`, but `Tür` does not. They match the name of the block in Loxone Config, without the room, in any case.
 
 <img width="748" alt="alias example" src="https://github.com/rudyberends/homebridge-loxone-proxy/assets/75836217/4ed2ce2b-4003-41bb-930c-f9eee7df517a">
 

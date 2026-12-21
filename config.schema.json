@@ -54,6 +54,11 @@
         "type": "object",
         "title": "Advanced",
         "properties": {
+          "PositionOnlyJalousies": {
+            "title": "Screens without adjustable slats",
+            "type": "string",
+            "description": "Comma-separated Loxone control UUIDs. Hide tilt for these screens and keep their original travel direction. Leave empty to use the Miniserver defaults."
+          },
           "NfcCodeTouchMapping": {
             "title": "NFC Code Touch mapping",
             "type": "string",
@@ -189,7 +194,8 @@
       "description": "General plugin behaviour.",
       "items": [
         "options.MoodSwitches",
-        "Advanced.VentilationManualSeconds"
+        "Advanced.VentilationManualSeconds",
+        "Advanced.PositionOnlyJalousies"
       ]
     },
     {

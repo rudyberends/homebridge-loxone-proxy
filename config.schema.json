@@ -54,11 +54,6 @@
         "type": "object",
         "title": "Advanced",
         "properties": {
-          "PositionOnlyJalousies": {
-            "title": "Screens without adjustable slats",
-            "type": "string",
-            "description": "Comma-separated Loxone control UUIDs. Hide tilt for these screens and keep their original travel direction. Leave empty to use the Miniserver defaults."
-          },
           "NfcCodeTouchMapping": {
             "title": "NFC Code Touch mapping",
             "type": "string",
@@ -106,6 +101,11 @@
         "type": "object",
         "title": "Per-room settings",
         "description": "Managed by the Room filter tab in the custom UI: which rooms are exposed to HomeKit and which get their own bridge."
+      },
+      "controls": {
+        "type": "object",
+        "title": "Per-control settings",
+        "description": "Managed by the Blinds list on the Options tab of the custom UI, by Loxone control UUID: which blinds have no slats to tilt."
       },
       "roomfilter": {
         "type": "object",
@@ -194,8 +194,7 @@
       "description": "General plugin behaviour.",
       "items": [
         "options.MoodSwitches",
-        "Advanced.VentilationManualSeconds",
-        "Advanced.PositionOnlyJalousies"
+        "Advanced.VentilationManualSeconds"
       ]
     },
     {

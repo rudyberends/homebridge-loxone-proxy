@@ -5,6 +5,7 @@ const { readFileSync } = require('fs');
 const { join } = require('path');
 const { HomebridgePluginUiServer, RequestError } = require('@homebridge/plugin-ui-utils');
 const { LoxoneClient, discoverMiniservers } = require('loxone-ts-client');
+const { tiltableBlinds } = require('./blinds');
 
 // Must match ROOM_BRIDGE_MANIFEST in src/binding/RoomBridgePublisher.ts.
 const ROOM_BRIDGE_MANIFEST = 'loxone-room-bridges.json';
@@ -114,6 +115,7 @@ class LoxoneUiServer extends HomebridgePluginUiServer {
       return {
         rooms,
         types,
+        blinds: tiltableBlinds(client.items()),
         summary: { rooms: rooms.length, totalControls, mappedControls },
         info: {
           version: client.apiInfo && client.apiInfo.version,

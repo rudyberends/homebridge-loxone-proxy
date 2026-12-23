@@ -51,7 +51,7 @@ The following list displays all supported itemtypes supported by this plugin.
 |`IntercomV2` | Doorbell, MotionSensor, Camera | Auto | "Use in userinterface" has to be enabled on the MotionSensor for it to be detected. Full HKSV support with prebuffered recording.
 | `Irrigation` | IrrigationSystem | Auto
 |`IRoomControllerV2` | Thermostat | Auto
-|`Jalousie` | Window Covering | Auto
+|`Jalousie` | Window Covering | Auto | Blinds also get a tilt control for their slats; it can be [switched off](#blinds-without-slats) per control.
 |`Leak` | LeakSensor | Manual | InfoOnlyDigital Item. Requires a mapping.
 |`LightControllerV2` | MoodSwitch, Lightbulb | Auto | When enabled, all LightControllerV2 moods are mapped to Outlets (grouped in one Moods accessory, or one accessory per mood). Individual lights are mapped to a Lightbulb.
 |`Lock` | LockMechanism | Manual | Switch Item. Requires a mapping. By default, it expects the switch to be ON for the dooor to be locked. There is an option in the config to reverse this behavior.
@@ -77,7 +77,7 @@ The plugin ships a **custom configuration UI** for the Homebridge UI — there i
 - **Connection** — Miniserver host, port, credentials and TLS. The plugin can auto-discover Miniservers on your network, so you can pick one instead of typing the IP.
 - **Room filter** — per-room control over what is exposed and how (see [Per-room bridges](#per-room-bridges)).
 - **Control types** — exclude whole item types from being mapped.
-- **Options** — general behaviour (mood switches, ventilation override, …).
+- **Options** — general behaviour (mood switches, ventilation override, blinds without slats, …).
 - **Mappings** — aliases for items that need manual mapping.
 - **HomeKit Secure Video** — enable HKSV and two-way audio.
 
@@ -116,6 +116,17 @@ HomeKit's biggest quirk with a single bridge is that **all** of that bridge's ac
 
 ## Mood switches
 Set on the Options tab. **Grouped** (default) puts all moods of a LightControllerV2 in one Moods accessory per light controller. Moods are exposed as Outlets rather than Switches, so Home shows them as a grouped tile of buttons in Control Center instead of separate sliders. **Separate** gives every mood its own accessory, so each mood can be placed on its own (e.g. in Control Center). **Disabled** exposes no moods. In HomeKit this behaves like a radio group: only one mood can be active at a time, and mixing moods is not possible.
+
+## Blinds without slats
+A Jalousie that is set up as blinds in Loxone Config gets a tilt control for its slats in HomeKit. For a screen, or anything else without slats, switch **Tiltable slats** off in the Blinds list on the Options tab. Opening and closing stay the same, and nothing changes in Loxone Config. After saving, restart Homebridge.
+
+In `config.json` this is stored by the UUID of the control, which the Home app shows as the accessory's serial number:
+
+```json
+"controls": {
+  "<uuid>": { "tilt": false }
+}
+```
 
 ## Manual mapping (aliases)
 Some items cannot be classified automatically and need a naming convention. For example, give all Brightness sensors the convention `MH0'XX'` in Loxone Config
